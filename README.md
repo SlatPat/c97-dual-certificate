@@ -32,16 +32,15 @@ reviewed. Not formalized in a proof assistant. See "Provenance, audits and AI us
 
 **Claim.** C⁺(4) < B = 29375438809/25000000000 = 1.17501755236, hence C97 ≥ 1/B = 0.85105111663355…
 
-**Why a new kind of dual function.** The compactly supported piecewise-linear dual of section 3 converges slowly:
-the optimal transform h* is a square wave ±C⁺(4) with jumps at the sign changes of the extremal G*, and a dual
-function of bounded support can only approximate jumps. Here ψ is
+**The dual function.** ψ is
 
 - 1 on [0, 1];
 - piecewise linear through 1021 rational knots on [1, 16];
 - for t > 16, ψ(t) = Σ_{k=1}^{12} a_k sin(2π y_k t)/(π t), with rational a_k, y_k
 
 and even. The tail is bounded but not integrable; each term contributes an exact jump of height a_k to the
-transform at x = ±y_k. The y_k are close to the first twelve sign changes of G* (0.6629263, 1.1308196, 1.5867003, …).
+transform at x = ±y_k. (How the y_k were chosen is described under "Numerical observations" below; the proof
+does not depend on it.)
 
 **Lemma used** (proved in `dual-tail/proof_note.txt`, section 1): if ψ is even, ψ = 1 a.e. on (−1,1),
 1 − A ≤ ψ ≤ 1 a.e., ψ ∈ L¹ + L², and its Fourier transform h is essentially bounded, then C⁺(A) ≤ ‖h‖_∞.
@@ -110,19 +109,27 @@ refuse) and found one defect in the original output, since fixed: a 40-digit "ce
 rounded to nearest instead of down. The claims above are stated to 30 digits and tested by ball comparison, with
 margins 2.2 × 10⁻³¹ and 2.4 × 10⁻²⁷. No person outside this project has replayed it.
 
-**Where the function came from.** It is the solution of the optimality system for this problem truncated to
-even Hermite functions (Newton iteration with continuation in the degree); the dual function of section 1
-was built to match its sign changes. A converged but non-rigorous estimate from the same computation is
-C⁺(4) ≈ 1.1750175481891619577269, so the certified lower bound for C⁺(4) is probably within about 10⁻²² of the
-truth and nearly all of the remaining window comes from the dual side.
-
 ### Provenance, audits and AI use (sections 1 and 2)
 
 - The functions, the checkers and the write-ups were produced by AI coding agents (Claude, Anthropic) working
   for Malek Abdulla. Each certificate was then attacked by a separate AI agent that had not written it.
+- Sections 1 and 2 have not been reviewed by a human.
 - The dual lemma goes back to Blanquer Robles (step functions) and J. Linge (piecewise-linear ψ); the
   compact part of the checker descends from the one in section 3.
 - The proofs rest on the correctness of FLINT/Arb and python-flint and of the short checkers in this repository.
+
+### Numerical observations (not certified, not used in any proof)
+
+The following guided the search. None of it is claimed as a result here, and the certificates above stand or fall
+without it.
+
+- The primal function of section 2 was obtained by solving the optimality conditions of the problem in a
+  truncated basis of even Hermite functions (Newton iteration, continuation in the degree).
+- That computation suggests C⁺(4) ≈ 1.17501754818916195773. This is a converged floating-point estimate, not a bound.
+- Near-optimal dual functions computed numerically have transforms that look like a square wave of height
+  ±C⁺(4), jumping at the sign changes of the near-optimal primal function. The frequencies y_k of section 1 were
+  placed at the first twelve of those sign changes (0.6629263, 1.1308196, 1.5867003, …) so that the transform can
+  jump exactly; a compactly supported dual function, as in section 3, can only approximate the jumps.
 
 ## 3. First dual certificate (compact support)
 
