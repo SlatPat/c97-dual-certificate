@@ -1,0 +1,70 @@
+0  unmodified certificate                                                  expect PASS got PASS  ok
+        | (1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354082831221 +/- 4.09e-23]
+1a B = 1.1750175523541 (just above the sup)                                expect PASS got PASS  ok
+        | (1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354090569367 +/- 4.01e-22]
+1b B = 1.17501755235409 (just below the sup)                               expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175017552354090157104 +/- 3.55e-22])
+        | (1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354090157104 +/- 3.55e-22]
+1c B = 1.175017552354                                                      expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175017552354082831221 +/- 4.09e-23])
+        | (1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354082831221 +/- 4.09e-23]
+1d B = 1.17501754819 (believed true value of C^+(4))                       expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175017552354082831221 +/- 4.09e-23])
+        | (1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354082831221 +/- 4.09e-23]
+2a knot value p_500 := 1 + 1e-12 (outside [-3,1])                          expect FAIL got FAIL  ok
+        | CERTIFICATE REJECTED: values p_j must lie in [1-A, 1]
+2b knot value p_3 := -3 - 1e-12 (outside [-3,1])                           expect FAIL got FAIL  ok
+        | CERTIFICATE REJECTED: values p_j must lie in [1-A, 1]
+2c knot value p_500 += 1e-6 (inside range, changes h)                      expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175017555289146686249 +/- 4.41e-22])
+        | (1) tail x >= 48: bound [0.980163536944352 +/- 2.05e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017555289146686249 +/- 4.41e-22]
+3a a_1 += 1e-6                                                             expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175017559798200102516 +/- 4.60e-23])
+        | (1) tail x >= 48: bound [0.980163523815216 +/- 7.38e-17]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017559798200102516 +/- 4.60e-23]
+3b a_1 += 1e-9, checked against B = 1.1750175523541 (which passes unmodified) expect FAIL got FAIL  ok
+        | FAIL at cell 2 centre 0.14914772727272727  (lower bound for sup|h| so far: [1.175017552355725006313 +/- 1.67e-22])
+        | (1) tail x >= 48: bound [0.980163523681574 +/- 3.53e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552355725006313 +/- 1.67e-22]
+3c a_7 -= 1e-6                                                             expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175017553291037349958 +/- 4.72e-22])
+        | (1) tail x >= 48: bound [0.980163523540652 +/- 1.12e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017553291037349958 +/- 4.72e-22]
+3d a_12 += 1e-8                                                            expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175017552363176976669 +/- 4.40e-22])
+        | (1) tail x >= 48: bound [0.980163523679998 +/- 3.26e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552363176976669 +/- 4.40e-22]
+3e a_1 += 1e-13 (far smaller than the margin B - sup = 5.9e-12)            expect PASS got PASS  ok
+        | (1) tail x >= 48: bound [0.980163523681440 +/- 1.16e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354082259088 +/- 9.37e-23]
+3f sign of a_3 flipped                                                     expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.188757737690801017512 +/- 1.62e-22])
+        | (1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.188757737690801017512 +/- 1.62e-22]
+4a y_1 += 1e-7                                                             expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175017692636351653789 +/- 2.64e-22])
+        | (1) tail x >= 48: bound [0.980163523682104 +/- 1.19e-18]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175017692636351653789 +/- 2.64e-22]
+4b y_5 -= 1e-6                                                             expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175018003438578963024 +/- 1.33e-22])
+        | (1) tail x >= 48: bound [0.980163523674269 +/- 4.89e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.175018003438578963024 +/- 1.33e-22]
+5a all a_k scaled by 2 (sum|a_k| > 3T: tail could leave [-3,1])            expect FAIL got FAIL  ok
+        | CERTIFICATE REJECTED: tail amplitude too large: need sum|a_k| <= 3 T min(1, A-1)
+5b tail removed (psi = 0 beyond T)                                         expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.207144689861629702663 +/- 3.41e-22])
+        | (1) tail x >= 48: bound [0.976250715158691 +/- 2.66e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.207144689861629702663 +/- 3.41e-22]
+5c one tail term dropped (k = 12)                                          expect FAIL got FAIL  ok
+        | FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.177167818158567651673 +/- 1.35e-22])
+        | (1) tail x >= 48: bound [0.979849428464490 +/- 1.88e-16]  OK
+        | rigorous lower bound for ess sup|h| from the points evaluated: [1.177167818158567651673 +/- 1.35e-22]
+6  X lowered to 4 (below y_12: tail bound invalid)                         expect FAIL got FAIL  ok
+        | CERTIFICATE REJECTED: X must exceed the largest tail frequency
+ALL CONTROLS BEHAVE AS EXPECTED

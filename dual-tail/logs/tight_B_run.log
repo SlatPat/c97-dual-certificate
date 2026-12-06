@@ -1,0 +1,17 @@
+  cell 0 (0..805 of 805) x=0.0298 worst so far [1.17501755235409868 +/- 1.31e-19]  splits 14  0s
+  cell 100 (0..805 of 805) x=5.9957 worst so far [1.17501755235409868 +/- 1.31e-19]  splits 585  0s
+  cell 200 (0..805 of 805) x=11.9616 worst so far [1.17501755235409868 +/- 1.31e-19]  splits 691  1s
+  cell 300 (0..805 of 805) x=17.9276 worst so far [1.17501755235409868 +/- 1.31e-19]  splits 719  1s
+  cell 400 (0..805 of 805) x=23.8935 worst so far [1.17501755235409868 +/- 1.31e-19]  splits 721  1s
+  cell 500 (0..805 of 805) x=29.8594 worst so far [1.17501755235409868 +/- 1.31e-19]  splits 721  1s
+  cell 600 (0..805 of 805) x=35.8253 worst so far [1.17501755235409868 +/- 1.31e-19]  splits 721  2s
+  cell 700 (0..805 of 805) x=41.7912 worst so far [1.17501755235409868 +/- 1.31e-19]  splits 721  2s
+  cell 800 (0..805 of 805) x=47.7571 worst so far [1.17501755235409868 +/- 1.31e-19]  splits 721  2s
+n = 1020  T = 16.0  A = 4  K = 12  B = 11750175523541/10000000000000 = 1.175017552354100
+range check p_j in [1-A,1]: OK;  tail check sum|a_k| = 27.997237 <= 3 T min(1,A-1): OK;  V = 147.215140  J0 = 4.060872  J1 = 4.31653e+08
+(1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+(2) cells 0..805 of 805 covering [0, 48] (radius 0.0298295, degree 30, remainder <= [5.5522382e-20 +/- 3.67e-28]): max upper bound [1.175017552354098680130 +/- 1.29e-22], splits 721  OK
+    rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354090569367 +/- 4.01e-22]
+    (si-series precision raised 0 times, max working precision 256 bits)
+PART 0/1 RESULT: PASS   (2s)
+Hence ess sup|h| < B = 11750175523541/10000000000000, so C^+(4) <= B and (A = 4) C_97 >= 1/B = 0.8510511166378

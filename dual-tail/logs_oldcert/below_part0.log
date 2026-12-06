@@ -1,0 +1,14 @@
+  cell 0 (0..12870 of 25741) x=0.0009 worst so far [1.17502900126739944 +/- 4.14e-18]  splits 0  0s
+  cell 100 (0..12870 of 25741) x=0.1874 worst so far [1.17502904160051921 +/- 3.70e-18]  splits 0  1s
+  cell 200 (0..12870 of 25741) x=0.3739 worst so far [1.17502915414198241 +/- 1.21e-18]  splits 11  3s
+  cell 300 (0..12870 of 25741) x=0.5604 worst so far [1.17502915414198241 +/- 1.21e-18]  splits 176  4s
+  cell 400 (0..12870 of 25741) x=0.7468 worst so far [1.17502915694142194 +/- 2.48e-18]  splits 940  6s
+  cell 500 (0..12870 of 25741) x=0.9333 worst so far [1.17502915694142194 +/- 2.48e-18]  splits 1211  7s
+  cell 600 (0..12870 of 25741) x=1.1198 worst so far [1.17502915694142194 +/- 2.48e-18]  splits 1544  8s
+FAIL at cell 608 centre 1.1346972980622747  (lower bound for sup|h| so far: [1.175029157666370163297 +/- 2.73e-22])
+n = 7486  T = 511.890625  A = 4  K = 0  B = 1468786447/1250000000 = 1.175029157600000
+range check p_j in [1-A,1]: OK;  tail check sum|a_k| = 0.000000 <= 3 T min(1,A-1): OK;  V = 292.347193  J0 = 4.000001  J1 = 47344.2
+(1) tail x >= 48: bound [1.06753508452435 +/- 8.85e-16]  OK
+(2) cells 0..12870 of 25741 covering [0, 48] (radius 0.000932372, degree 30, remainder <= [5.4143954e-23 +/- 3.35e-31]): max upper bound [1.175029156941421937526 +/- 3.65e-22], splits 1724  FAIL
+    rigorous lower bound for ess sup|h| from the points evaluated: [1.175029157666370163297 +/- 2.73e-22]
+PART 0/2 RESULT: FAIL   (8s)

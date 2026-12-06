@@ -1,0 +1,335 @@
+A DUAL CERTIFICATE WITH SINE TAILS FOR C^+(4):   C^+(4) < 1.17501755236,   C_97 >= 0.851051116633
+==========================================================================================================
+
+Status: computer-assisted proof. Exact rational arithmetic for the certificate data, Arb ball arithmetic
+(python-flint 0.6.0, 256 bits, outward rounding) for everything else; no unverified floating-point (float64)
+arithmetic enters the proof path (floats are used only to format printed output). Not peer reviewed, not
+formalised in a proof assistant. 6 December 2026.
+
+Files (all in this directory)
+  certificate_tail.json      the certificate (exact rationals)
+  verify_c97_tail_arb.py     the rigorous checker
+  make_cert.py               how certificate_tail.json was produced from the float64 optimiser output
+  controls.py                negative/positive controls
+  crosscheck_mp.py           independent non-rigorous check (direct numerical integration, 20 points)
+  crosscheck_dense.py        independent non-rigorous check (mpmath closed form, 3 points in every cell)
+  logs/                      outputs of the runs quoted below
+  logs_oldcert/              control runs of this checker on ../certificate.json (the earlier certificate)
+  (hashes of the certificate and the checker are in the repository README)
+
+
+0. STATEMENT
+------------
+Notation. Ghat(t) = int G(x) e^{-2 pi i x t} dx.  u_+ = max(u, 0).  For A >= 1,
+
+    C^+(A) = sup { ( G(0) - A int_{|t|>1} (Ghat(t))_+ dt ) / ||G||_1 :  G != 0 even, real, continuous, in L^1(R) }
+
+(Carneiro-Milinovich-Soundararajan eq. (1.3); entry 97 of T. Tao's optimisation-constants list is
+C_97 = 1/C^+(4)).
+
+THEOREM.  C^+(4) < B := 29375438809/25000000000 = 1.17501755236.  Hence
+          C_97 = 1/C^+(4) > 25000000000/29375438809 = 0.85105111663355...
+
+Previously certified (same method, compactly supported psi):  C^+(4) < 1.17502916, C_97 >= 0.8510427094.
+Believed true value (primal side, not rigorous): C^+(4) = 1.17501754819...   So B exceeds the believed true
+value by 4.17e-9; the previous certified bound exceeded it by 1.16e-5.
+
+
+1. THE DUAL LEMMA FOR THE CLASS OF psi USED HERE
+------------------------------------------------
+LEMMA.  Let A >= 1.  Let psi: R -> R be measurable, even, with
+   (a) psi = 1 a.e. on (-1, 1),
+   (b) 1 - A <= psi <= 1 a.e. on R,
+   (c) psi = psi_1 + psi_2 with psi_1 in L^1(R), psi_2 in L^2(R), both even and real.
+Let h = psihat_1 + psihat_2, where fhat(x) = int f(t) e^{-2 pi i x t} dt for f in L^1 and fhat is the L^2
+(Plancherel) Fourier transform for f in L^2 (the two agree on L^1 and L^2).  Since psi_1, psi_2 are even and
+real, h is real and even, and the kernel e^{+2 pi i x t} gives the same h; h is the Fourier transform of psi as
+a tempered distribution.  If h is essentially bounded, then
+
+      C^+(A) <= ||h||_infty   (essential supremum).
+
+Proof.  Let G be even, real, continuous, G in L^1, G != 0.  Ghat is bounded and continuous.  If
+int_{|t|>1} (Ghat)_+ = infinity the quotient is -infinity; assume it is finite.
+
+Step 1 (pointwise inequality).  For a.e. t with |t| > 1:  (1 - psi(t)) Ghat(t) <= A (Ghat(t))_+ .
+Indeed 0 <= 1 - psi <= A by (b); if Ghat(t) >= 0 the left side is <= A Ghat(t); if Ghat(t) < 0 it is <= 0.
+For a.e. |t| < 1 the left side is 0 by (a).
+
+Step 2 (Gaussian regularisation).  Let g_e(t) = exp(-pi e t^2), e > 0, so 0 < g_e <= 1 and g_e is in
+L^1 and L^2.  Its Fourier transform is W_e(x) = e^{-1/2} exp(-pi x^2 / e), a probability density.
+All of Ghat g_e, psi Ghat g_e are integrable (Ghat and psi are bounded), and by Step 1
+
+      int Ghat g_e dt  =  int psi Ghat g_e dt + int (1 - psi) Ghat g_e dt
+                      <=  int psi Ghat g_e dt + A int_{|t|>1} (Ghat)_+ dt .                           (1)
+
+Step 3 (left side).  By Fubini (G in L^1, g_e in L^1), int Ghat g_e dt = int G(y) W_e(y) dy.  This tends
+to G(0) as e -> 0:  |int G W_e - G(0)| <= sup_{|y|<d} |G(y) - G(0)| + (sup_{|y|>=d} W_e) ||G||_1
++ |G(0)| int_{|y|>=d} W_e, and each term can be made small (continuity of G at 0, then e -> 0).
+
+Step 4 (right side).  psi g_e is in L^1, so by Fubini
+      int psi(t) g_e(t) Ghat(t) dt = int G(y) K_e(y) dy,     K_e(y) = int psi(t) g_e(t) e^{-2 pi i y t} dt.
+Claim: K_e = h * W_e (convolution), hence |K_e(y)| <= ||h||_infty int W_e = ||h||_infty for every y.
+ - L^1 part.  g_e(t) = int W_e(x) e^{2 pi i x t} dx (Fourier inversion for a Gaussian).  By Fubini,
+   int psi_1(t) g_e(t) e^{-2 pi i y t} dt = int W_e(x) [ int psi_1(t) e^{-2 pi i (y - x) t} dt ] dx
+                                          = int W_e(x) psihat_1(y - x) dx = (psihat_1 * W_e)(y).
+ - L^2 part.  The multiplication formula int f khat = int fhat k holds for f, k in L^2.  Take f = psi_2 and
+   k(x) = W_e(y - x); then khat(t) = int W_e(y - x) e^{-2 pi i x t} dx = e^{-2 pi i y t} g_e(t)  (W_e is even
+   with transform g_e).  Hence
+   int psi_2(t) g_e(t) e^{-2 pi i y t} dt = int psihat_2(x) W_e(y - x) dx = (psihat_2 * W_e)(y).
+ Adding the two parts proves the claim.  Therefore
+      int psi Ghat g_e dt = int G(y) (h * W_e)(y) dy <= ||h||_infty ||G||_1.
+
+Step 5.  Letting e -> 0 in (1):  G(0) <= ||h||_infty ||G||_1 + A int_{|t|>1} (Ghat)_+ .  Divide by ||G||_1
+and take the supremum over G.                                                                       QED
+
+Remarks.  (i) Only continuity of G at 0 is used.  (ii) psi need not be continuous; (a), (b) are needed a.e.
+only.  (iii) This is the "weak duality" half of the L^infty duality for this problem; the proof above is
+self-contained and does not need Ghat in L^1.
+
+
+2. THE CERTIFICATE
+------------------
+certificate_tail.json contains A = 4, rationals 1 = t_0 < t_1 < ... < t_n = T = 16 (n = 1020), rationals
+p_0, ..., p_n, rationals 0 < y_1 < ... < y_K (K = 12) and a_1, ..., a_K, and B.  It defines the even function
+
+    psi(t) = 1                                               0 <= t <= 1,
+    psi(t) = linear on each [t_j, t_{j+1}], psi(t_j) = p_j      1 < t < T,
+    psi(t) = sum_k a_k sin(2 pi y_k t) / (pi t)                 t > T,
+
+psi(-t) = psi(t).  (Values at t = 1 and t = T are irrelevant; psi jumps there: psi(1-) = 1, psi(1+) = p_0;
+psi(T-) = p_n = 0.0608..., psi(T+) = -0.00475....)
+
+All numbers are exact decimal rationals: each is the shortest round-trip decimal string of the float64 produced
+by the optimiser, read as a rational (make_cert.py); no value needed clipping.
+Denominators divide 10^19.  The y_k are near the sign changes of the extremal function G*
+(0.66292630, 1.13081955, 1.58670027, 2.02944769, 2.44614334, 2.79493427, 3.02042206, 3.20772195, 3.47141406,
+3.74088556, 3.91931258, 4.07092254) and a_k = +-2.35 (alternating; |a_k| is close to 2 C).
+
+Feasibility (hypotheses of the Lemma), all checked by the checker in exact rational arithmetic:
+ (a) psi = 1 on (-1,1): by definition.
+ (b) on (1,T): -3 <= p_j <= 1 for every j (min p_j = -3 + 8.2e-11, max p_j = 1 - 1.7e-9), and a linear
+     interpolant lies between its end values.  On t > T:  |psi(t)| <= sum_k |a_k| / (pi t) < sum_k |a_k| / (3 T)
+     (pi > 3, t > T); the checker verifies sum_k |a_k| <= 3 T min(1, A - 1), so |psi(t)| < 1 there, in
+     particular -3 <= psi <= 1.  (Here sum|a_k| = 27.997..., 3T = 48.)  The jump at t = T is harmless: both
+     one-sided values lie in [-3, 1] and a single point has measure zero.
+ (c) psi_1 = psi 1_{|t|<=T} is bounded with compact support (in L^1); psi_2 = psi 1_{|t|>T} is O(1/|t|)
+     (in L^2).
+
+
+3. CLOSED FORM OF h
+-------------------
+Write D_y(t) = sin(2 pi y t)/(pi t)  (y > 0; D_y(0) = 2y).  D_y is in L^2, even, |D_y(t)| <= min(2y, 1/(pi|t|)).
+F f denotes the Fourier transform of section 1 (f -> fhat; L^1 integral or Plancherel).  All functions below
+are even and real, so the sign of the exponent is immaterial and F F f = f for even f in L^2.
+
+(3.1) F D_y = 1_{(-y,y)} a.e.:  the function 1_{(-y,y)} is in L^1 and L^2 and
+      int_{-y}^{y} e^{2 pi i x t} dx = sin(2 pi y t)/(pi t) = D_y(t), i.e. F 1_{(-y,y)} = D_y; by Fourier inversion
+      in L^2 for even functions, F D_y = F F 1_{(-y,y)} = 1_{(-y,y)} (as elements of L^2, i.e. a.e.).
+
+(3.2) F (D_y 1_{|t|<=T}) (x) = int_{-T}^{T} D_y(t) cos(2 pi x t) dt = (2/pi) int_0^T sin(2 pi y t) cos(2 pi x t) dt/t
+      = (1/pi) int_0^T [ sin(2 pi (y+x) t) + sin(2 pi (y-x) t) ] dt/t
+      = (1/pi) [ Si(2 pi T (y+x)) + Si(2 pi T (y-x)) ],             Si(u) = int_0^u sin(v)/v dv  (odd, entire).
+
+(3.3) Hence F (D_y 1_{|t|>T}) = 1_{(-y,y)}(x) - (1/pi)[ Si(2 pi T (y+x)) + Si(2 pi T (y-x)) ]   a.e.
+
+(3.4) Compact part.  psi_1 = psi 1_{|t|<=T}.  With w = 2 pi x > 0, s_j = (p_{j+1}-p_j)/(t_{j+1}-t_j),
+      hc(x) := F psi_1 (x) = 2 int_0^T psi cos(w t) dt.  Integrating by parts on [0,1] and on each [t_j, t_{j+1}]:
+      2 int_0^1 cos(wt) dt = (2/w) sin w;
+      2 int_{t_j}^{t_{j+1}} psi cos(wt) dt = (2/w)[p_{j+1} sin(w t_{j+1}) - p_j sin(w t_j)]
+                                              - (2/w^2) s_j [cos(w t_j) - cos(w t_{j+1})].
+      Summing (telescoping the boundary terms, and Abel summation of the cosine terms):
+
+      hc(x) = (2/w) [ (1 - p_0) sin w + p_n sin(w T) ] + (2/w^2) sum_{j=0}^{n} kappa_j cos(w t_j),
+      kappa_j = s_{j-1} - s_j,   s_{-1} = s_n = 0.                                                      (2)
+
+      Equivalently hc(x) = (2/w) [ (1-p_0) sin w + p_n sin(wT) - sum_j s_j int_{t_j}^{t_{j+1}} sin(wt) dt ].   (3)
+
+(3.5) Result.  For x >= 0, x not in {y_1, ..., y_K}:
+
+      h(x) = S(x) + E(x),
+      S(x) = sum_{k : y_k > x} a_k                                    (a step function),
+      E(x) = hc(x) - (1/pi) sum_k a_k [ Si(2 pi T (y_k + x)) + Si(2 pi T (y_k - x)) ].
+
+      h(-x) = h(x).  E is the restriction to R of an entire function, namely
+
+      E(x) = 2 int_0^T psi_eff(t) cos(2 pi x t) dt,   psi_eff(t) = psi(t) - sum_k a_k D_{y_k}(t)  on [0, T],     (4)
+
+      (by (3.2)), with psi_eff bounded on [0,T].  So on each of the intervals into which the points y_k cut
+      [0, infinity), h is real-analytic and extends continuously to the closed interval; ess sup |h| is the maximum
+      over these intervals of sup |S_const + E| on the closed interval (which accounts for both one-sided limits
+      at every y_k; the values at the points y_k themselves form a null set).
+
+Sign/convention check: crosscheck_mp.py compares this closed form with direct numerical integration of
+2 int_0^inf psi(t) cos(2 pi x t) dt at 20 points (see section 6); the comparison uses neither Si nor (3.1).
+
+
+4. THE BOUNDS USED BY THE CHECKER
+---------------------------------
+Since h is even, only x >= 0 is treated.
+
+(4.1) Derivative bound and Taylor remainder.  From (4), differentiating under the integral (bounded integrand on
+      a compact interval):  E^{(m)}(x) = 2 int_0^T psi_eff(t) (2 pi t)^m cos(2 pi x t + m pi/2) dt, so
+
+      |E^{(m)}(x)| <= (2 pi)^m nu_m   for all real x,  where nu_m is any number >= 2 int_0^T |psi_eff(t)| t^m dt.
+
+      The checker uses (exact rational arithmetic), for m >= 1,
+      nu_m = 2 [ 1/(m+1) + sum_j max(|p_j|,|p_{j+1}|) (t_{j+1}^{m+1} - t_j^{m+1})/(m+1) + sum_k |a_k| T^m/(3m) ],
+      valid because |psi| <= 1 on [0,1], |psi| <= max(|p_j|,|p_{j+1}|) on [t_j,t_{j+1}], and
+      |D_y(t)| t^m <= t^{m-1}/pi < t^{m-1}/3.
+      Taylor's theorem: for |s| <= r and P the degree-d Taylor polynomial of E at c,
+      |E(c+s) - P(s)| <= r^{d+1}/(d+1)! * (2 pi)^{d+1} nu_{d+1} =: rem.
+      With d = 30 and r = 21/704 (so 2 pi r T < 3):  rem <= 5.56e-20.
+
+(4.2) Taylor coefficients at a cell centre c (rational, c >= r > 0).  hc: formula (2) is evaluated in Arb
+      power-series arithmetic in the variable s (w = 2 pi (c + s)); this is legitimate because w != 0 at s = 0
+      and hc is analytic; the cosine sum's Taylor coefficients are sum_j kappa_j t_j^k (2 pi)^k/k! times
+      cos or sin of 2 pi c t_j with the appropriate sign.  This part of the code is taken unchanged from the
+      earlier checker ../verify_c97_arb.py of this repository.
+      Si terms: Arb's power-series sine integral (arb_series.si) applied to the series
+      2 pi T (y_k + c) + 2 pi T s and 2 pi T (y_k - c) - 2 pi T s.  Arb evaluates Si(u_0 + ...) by integrating
+      sin(u)/u as a series, which loses accuracy when u_0 is small and nonzero; the result is still a rigorous
+      enclosure, only wide.  The checker therefore recomputes these coefficients at doubled working precision
+      (up to 32768 bits) until sum_k rad(coeff_k) r^k < 2^-150; if that fails the cell FAILS.  (In the final
+      run no increase was needed; the mechanism was tested separately with y_k - c down to 1e-40.)
+      No Arb function is ever evaluated on a wide input ball: all arguments are exact rationals times pi.
+      Truncation order: python-flint truncates power series at min(ctx.cap, requested length) and returns 0 for a
+      coefficient beyond the truncation order.  The checker sets ctx.cap = d + 2 and requests length d + 1, and
+      at start-up runs a self-test (known coefficients of index d of exp, sin, Si, a quotient and a product must
+      be present); the self-test was verified to trip when ctx.cap <= d.
+
+(4.3) Bounding |S + P| on a piece.  Each cell [c-r, c+r] is cut at the y_k lying strictly inside it.  On a piece
+      [a0, b0] the constant is S = sum_{k: y_k >= b0} a_k (exact rational; correct on the open piece because no
+      y_k lies inside it).  With Q = S + P (a polynomial with ball coefficients), for s in [s0 - eta, s0 + eta]:
+      |Q(s)| <= |Q(s0)| + eta |Q'(s0)| + (eta^2/2) max_{[s0-eta, s0+eta]} |Q''|      (Taylor, Lagrange remainder),
+      where Q'' is evaluated by Arb on the ball [s0 - eta, s0 + eta] (inclusion property of ball arithmetic).
+      A sub-interval is accepted iff the upper end of the resulting ball plus rem is < B (certified comparison);
+      otherwise it is bisected (at most 60 levels, else FAIL).  Then |h| <= |Q| + rem < B on the whole piece.
+
+(4.4) Near x = 0.  The first cell is [0, 2r] with centre r; E is entire, so the Taylor expansion at r with
+      remainder (4.1) is valid down to x = 0 (formula (2) is used only at the centre, where w = 2 pi r > 0).
+      No jump point lies at 0 (y_k > 0 is checked).
+
+(4.5) Tail x >= X (the certificate has X = 48 > y_K = 4.07...).  There S(x) = 0 and, Si being odd,
+      h(x) = hc(x) - (1/pi) sum_k a_k [ Si(u_1) - Si(u_2) ],  u_1 = 2 pi T (x + y_k) > u_2 = 2 pi T (x - y_k) > 0.
+      (i)  From (3): |hc(x)| <= (2/w) V = V/(pi x),  V = |1 - p_0| + sum_j |p_{j+1} - p_j| + |p_n|
+           (since |s_j int_{t_j}^{t_{j+1}} sin(wt) dt| <= |p_{j+1} - p_j|).
+           Alternatively from (2): |hc(x)| <= J0/(pi x) + J1/(2 pi^2 x^2), J0 = |1-p_0| + |p_n|, J1 = sum|kappa_j|.
+           The checker uses whichever is smaller at x = X (here the first: V = 147.2151..., J1 = 4.3e8).
+      (ii) For u_1 > u_2 > 0, integrating by parts,
+           int_{u_2}^{u_1} sin(v)/v dv = [-cos(v)/v]_{u_2}^{u_1} - int_{u_2}^{u_1} cos(v)/v^2 dv,
+           so |Si(u_1) - Si(u_2)| <= 1/u_1 + 1/u_2 + (1/u_2 - 1/u_1) = 2/u_2.
+           Hence the tail terms contribute at most sum_k |a_k| / (pi^2 T (x - y_k)).
+      Both bounds decrease in x, so for all x >= X:
+           |h(x)| <= min( V/(pi X), J0/(pi X) + J1/(2 pi^2 X^2) ) + sum_k |a_k| / (pi^2 T (X - y_k))  = 0.98016... < B.
+
+(4.6) Coverage.  Cells have centres r, 3r, 5r, ..., and the checker asserts 2 r ncell >= X, so the closed cells
+      cover [0, X]; (4.5) covers [X, infinity); evenness covers x < 0.  Therefore ess sup |h| < B, and the Lemma
+      gives C^+(4) <= ||h||_infty < B.
+
+
+5. WHAT IS PROVED BY COMPUTATION, AND WITH WHAT
+-----------------------------------------------
+Software: Python 3, python-flint 0.6.0 (FLINT/Arb), fractions.Fraction and json from the standard library.
+Working precision 256 bits (raised locally as described in (4.2)).
+
+verify_c97_tail_arb.py certificate_tail.json establishes, by exact rational arithmetic:
+   t_0 = 1 < t_1 < ... < t_n;  -3 <= p_j <= 1;  0 < y_1 < ... < y_K < X;  sum|a_k| <= 3 T min(1, A-1);
+   2 r ncell >= X;  the rationals kappa_j, V, J0, J1, nu_{d+1}, the cut points and the constants S;
+and by Arb ball arithmetic:
+   the tail bound (4.5) is < B                             (value 0.980163523681...),
+   on each of the 805 cells, every piece satisfies (4.3)   (max certified upper bound 1.175017552357241...).
+Output: PART 0/1 RESULT: PASS (about 2 seconds, one core).  Log: logs/final_run.log.
+
+Sharpness.  The checker also reports a rigorous lower bound for ess sup|h| (largest |Q(s0)| - rem over the
+interior points it evaluated).  With --B 1.1750175523541 it still PASSES and reports the lower bound
+1.17501755235409056... (1.17501755235409133... in the runs with other checker parameters); so, rigorously,
+
+        1.17501755235409 < ess sup |h| < 1.1750175523541 .
+
+The certificate's B = 1.17501755236 is this value rounded up at the 11th decimal: a safety margin of 5.9e-12, which
+is 1e8 times the Taylor remainder and 1e10 times any rounding radius in the run.  Nothing would change in the
+argument with B = 1.1750175523541; the margin is there only so that the certificate does not sit on the edge.
+
+Trade-off.  Rounding and rigour cost nothing measurable: the certified sup
+(1.17501755235409) agrees with the optimiser's float64 claim (1.175017552354) to all 13 digits given.  The
+remaining distance to the believed true value (4.17e-9) is entirely the sub-optimality of this psi (T = 16,
+knot spacing 1/64, 30 resolved switches, 12 tails).  It was NOT re-optimised: larger variants (K = 14,
+16, T = 24, spacing 1/128) were no better in float64, the sequential LP is noisy at the 1e-10 level, and the
+possible gain (at most 4.2e-9) is 3 orders of magnitude smaller than what this certificate gains over the
+previous record (1.16e-5).  A better dual would be certified by the same checker in seconds.
+
+
+6. CONTROLS AND CROSS-CHECKS (all outputs in logs/ and logs_oldcert/)
+---------------------------------------------------------------------
+Negative controls (controls.py, 20 cases, all behave as expected; logs/controls.log):
+  B just below the sup (1.17501755235409, 1.175017552354, 1.17501754819)            -> FAIL
+  B just above the sup (1.1750175523541)                                            -> PASS
+  one p_j moved outside [-3,1] by 1e-12 (either side)                               -> REJECTED
+  one p_j moved by 1e-6 inside the range                                            -> FAIL
+  a_1 += 1e-6; a_7 -= 1e-6; a_12 += 1e-8; sign of a_3 flipped                        -> FAIL
+  a_1 += 1e-9 tested against B = 1.1750175523541                                    -> FAIL
+  a_1 += 1e-13                                                                      -> PASS (as it should)
+  y_1 += 1e-7; y_5 -= 1e-6                                                          -> FAIL
+  all a_k doubled (violates the tail range condition)                               -> REJECTED
+  tail removed; one tail term dropped                                               -> FAIL (with the tail removed the
+                                                                                       true sup is 1.45718)
+  X lowered below y_K                                                               -> REJECTED
+  Note: the first version of the a_k controls expected FAIL for a_1 += 1e-9 against B = 1.17501755236; it
+  passed, correctly: dh/da_k is small away from x = y_k, the sup rises by only 5.5e-12 < margin.  The control
+  was restated against the tight B.
+
+Tie to the earlier certificate of this repository:  on ../certificate.json (tail-free, 7487 knots,
+sha256 584fe635...9488b6) the new checker
+  - PASSES with the file's own B = 1.17502916; the largest cell bound is 1.175029159805928453486, and the
+    number of bisections is 6696 -- identical to the earlier checker's log (1.1750291598059284535, 6696);
+  - PASSES with B = 1.1750291578 and FAILS with B = 1.1750291576; rigorous lower bound 1.17502915766637.
+    So it reproduces sup|h| = 1.1750291577 (to 10 decimals) for that certificate.
+  Runtime 2 x 3-4 minutes per full run (2 processes).
+
+Independent evaluation of h (non-rigorous):
+  crosscheck_mp.py: 20 pseudo-random points (12 in (0,5), 3 in (5,48), and 1e-4 on both sides of three jump
+  points).  h is recomputed with mpmath (30 digits) as 2 int_0^T psi cos(2 pi x t) dt by numerical quadrature on
+  every knot interval, plus the non-integrable tail 2 int_T^inf sum a_k D_{y_k}(t) cos(2 pi x t) dt by
+  oscillatory quadrature with extrapolation (mpmath.quadosc) -- no closed form, no Si, no indicator identity.
+  Maximum difference from the checker's value: 2.3e-23 (logs/crosscheck_mp.log).
+  (First attempt: mpmath.quadosc with its omega= option gave wrong tail integrals for large frequency, because
+  it starts from the zero pi/omega < T; fixed by passing the zeros beyond T explicitly.  The checker was not
+  changed.)
+  crosscheck_dense.py: 3 random points in each of the 805 cells (2415 points); mpmath closed form written in the
+  segment form of hc, with mpmath.si.  Maximum difference 1.1e-21 (logs/crosscheck_dense.log); both are below
+  the Taylor remainder allowance 5.6e-20.
+  The optimiser's own float64 grid scan (different code) gives sup = 1.175017552354 at x = 0.0562.
+Checker parameters: the same bound B = 1.1750175523541 is also proved with (deg, rho, X) = (24, 2, 48),
+  (40, 4, 64), (30, 3, 100), (20, 1, 48).  (logs/param_variants.log)
+
+
+7. WHAT IS NOT VERIFIED
+-----------------------
+ - The Lemma (section 1) and the closed form (section 3) are pencil-and-paper mathematics, not formalised.
+   The closed form is corroborated numerically (section 6), the Lemma only by proof.
+ - Correctness of FLINT/Arb and python-flint (in particular arb_series.si, arb_series sin/division, arb_mat
+   multiplication, arb_poly evaluation, certified comparisons) and of Python's Fraction/json is assumed.
+ - The identification C_97 = 1/C^+(4) and the definition of C^+(A) are as in constants/97a.md of
+   T. Tao's list (CMS eq. (1.3)).
+ - The value 1.17501754819 for C^+(4) is a primal value (see ../primal for a certified lower bound
+   1.175017548189161957726835168605); it is used only to say how far B is from optimal.
+ - No person has audited verify_c97_tail_arb.py.  It was audited by a separate AI agent, which re-proved the
+   Lemma, re-derived the closed form, compared all 31 Taylor coefficients at 19 cells with series-free jets, and
+   bounded ess sup|h| by a different method (order-9 point jets plus a global bound on the 10th derivative,
+   4229 cells): |h| <= 1.175017552354144329 on [0,48] and <= 0.98366 beyond; its own value of the sup is
+   1.175017552354091393... at x = 0.0562681932140934.  The new code relative to the earlier checker is: the
+   tail feasibility test, taylor_si, the cutting of cells at jump points with the constant S, the extra term in
+   nu_m, the V-bound and the Si term in the tail bound, the lower-bound report and the series self-test.
+ - The series self-test covers exp, sin, si, quotients and products, not every series operation; the audit's
+   end-to-end coefficient comparison is the stronger check.
+
+
+8. HOW TO REPRODUCE
+-------------------
+    pip install python-flint
+    python verify_c97_tail_arb.py certificate_tail.json            # ~2 s; prints PART 0/1 RESULT: PASS
+    python verify_c97_tail_arb.py certificate_tail.json --B 1.1750175523541     # tight; PASS
+    python verify_c97_tail_arb.py certificate_tail.json --B 1.17501755235409    # must FAIL
+    python controls.py certificate_tail.json                       # ~40 s
+    python crosscheck_mp.py certificate_tail.json                  # ~1 min (needs mpmath)
+    python crosscheck_dense.py certificate_tail.json               # ~20 s (needs mpmath)

@@ -1,0 +1,21 @@
+certificate_tail.json with other checker parameters, B = 1.1750175523541
+deg 24 rho 2 X 48:
+    (1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+    (2) cells 0..1207 of 1207 covering [0, 48] (radius 0.0198864, degree 24, remainder <= [1.9740284e-18 +/- 3.95e-26]): max upper bound [1.175017552354099947053 +/- 6.34e-23], splits 522  OK
+    rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354091336175 +/- 4.99e-22]
+    PART 0/1 RESULT: PASS   (2s)
+deg 40 rho 4 X 64:
+    (1) tail x >= 64: bound [0.735079441332026 +/- 4.33e-16]  OK
+    (2) cells 0..805 of 805 covering [0, 64] (radius 0.0397727, degree 40, remainder <= [8.1212523e-26 +/- 2.33e-34]): max upper bound [1.175017552354097627134 +/- 4.12e-22], splits 1108  OK
+    rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354091338150 +/- 4.74e-22]
+    PART 0/1 RESULT: PASS   (2s)
+deg 30 rho 3 X 100:
+    (1) tail x >= 100: bound [0.470422026343480 +/- 4.76e-16]  OK
+    (2) cells 0..1677 of 1677 covering [0, 100] (radius 0.0298295, degree 30, remainder <= [5.5522382e-20 +/- 3.67e-28]): max upper bound [1.175017552354098680130 +/- 1.29e-22], splits 721  OK
+    rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354090569367 +/- 4.01e-22]
+    PART 0/1 RESULT: PASS   (4s)
+deg 20 rho 1 X 48:
+    (1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+    (2) cells 0..2414 of 2414 covering [0, 48] (radius 0.00994318, degree 20, remainder <= [2.1191697e-20 +/- 1.91e-28]): max upper bound [1.175017552354097441813 +/- 2.45e-22], splits 330  OK
+    rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354091338128 +/- 3.36e-22]
+    PART 0/1 RESULT: PASS   (5s)

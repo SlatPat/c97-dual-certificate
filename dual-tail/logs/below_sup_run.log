@@ -1,0 +1,8 @@
+FAIL at cell 0 centre 0.029829545454545456  (lower bound for sup|h| so far: [1.175017552354090157104 +/- 3.55e-22])
+n = 1020  T = 16.0  A = 4  K = 12  B = 117501755235409/100000000000000 = 1.175017552354090
+range check p_j in [1-A,1]: OK;  tail check sum|a_k| = 27.997237 <= 3 T min(1,A-1): OK;  V = 147.215140  J0 = 4.060872  J1 = 4.31653e+08
+(1) tail x >= 48: bound [0.980163523681440 +/- 1.30e-16]  OK
+(2) cells 0..805 of 805 covering [0, 48] (radius 0.0298295, degree 30, remainder <= [5.5522382e-20 +/- 3.67e-28]): max upper bound 0, splits 61  FAIL
+    rigorous lower bound for ess sup|h| from the points evaluated: [1.175017552354090157104 +/- 3.55e-22]
+    (si-series precision raised 0 times, max working precision 256 bits)
+PART 0/1 RESULT: FAIL   (0s)
