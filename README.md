@@ -113,7 +113,7 @@ margins 2.2 × 10⁻³¹ and 2.4 × 10⁻²⁷. No person outside this project h
 
 - The functions, the checkers and the write-ups were produced by AI coding agents (Claude, Anthropic) working
   for Malek Abdulla. Each certificate was then attacked by a separate AI agent that had not written it.
-- Sections 1 and 2 have not been reviewed by a human.
+- Sections 1 and 2 were reviewed by Malek Abdulla on 6 December 2026. They have not been replayed or reviewed by anyone else.
 - The dual lemma goes back to Blanquer Robles (step functions) and J. Linge (piecewise-linear ψ); the
   compact part of the checker descends from the one in section 3.
 - The proofs rest on the correctness of FLINT/Arb and python-flint and of the short checkers in this repository.
